@@ -1,0 +1,16 @@
+{
+  "name": "neo-blender-kiln",
+  "displayName": "Neo blender-kiln",
+  "version": "1.0.0",
+  "description": "Neo (full Antigravity support): Build, texture, animate, and visually inspect clean 3D models in Blender via live Blender MCP or headless CLI, with Kiln Studio preview.",
+  "disabled": true,
+  "suggestedPrompts": [
+    "Build a weathered iron medieval hanging lantern in Blender, inspect color and clay turntables, and export an optimized GLB",
+    "Inspect and clean up ./model.glb: fix scale, normals, UVs, and poly count, then preview it in Kiln Studio",
+    "Create a 90 mm watertight FDM-printable lighthouse STL with printability verification and visual checks"
+  ],
+  "author": "Neo Antigravity Ports (based on elithril/blender-kiln)",
+  "logo": "assets/logo.png",
+  "repository": "https://github.com/TumTechnic/Neo-blender-kiln",
+  "homepage": "https://github.com/TumTechnic/Neo-blender-kiln"
+}
