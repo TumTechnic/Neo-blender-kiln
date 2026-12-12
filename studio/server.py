@@ -845,7 +845,7 @@ def make_handler(studio: Studio, port_ref: list[int]):
 class Server(ThreadingHTTPServer):
     def handle_error(self, request, client_address) -> None:
         # A client that hangs up on a kept-alive connection is not an error worth a traceback.
-        if isinstance(sys.exc_info()[1], (ConnectionResetError, BrokenPipeError)):
+        if isinstance(sys.exc_info()[1], (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)):
             return
         super().handle_error(request, client_address)
 

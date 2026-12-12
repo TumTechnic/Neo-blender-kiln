@@ -207,7 +207,7 @@ class Asset:
     def default_category(self) -> str:
         # A kiln asset folder's parent (the output folder, or the batch folder);
         # for a loose file, its own folder.
-        folder = str(Path(self.folder).parent) if self.kiln else self.folder
+        folder = Path(self.folder).parent.as_posix() if self.kiln else self.folder
         return "" if folder in (".", "") else folder
 
     def log_file(self) -> str | None:
@@ -1635,7 +1635,7 @@ def finish_task(project: Project, a: Asset, finishes: list[tuple[str, str]], sho
     """What is asked of Claude to add finishes (the page asks the same, in the user's language)."""
     have = finishes_of(a)
     base = have or ["Current"]
-    files = [str(Path(project.rel(v.path)).relative_to(a.folder)) for v in finish_files(a)] or [f"web/{a.name}_final.glb"]
+    files = [Path(project.rel(v.path)).relative_to(a.folder).as_posix() for v in finish_files(a)] or [f"web/{a.name}_final.glb"]
     parts = [f"Add finishes to {a.name}: the same shape in other materials, in the same glTF files, as material "
              "variants (KHR_materials_variants; kiln's export-targets.md § Finishes).",
              f"It has these finishes already: {', '.join(have)}. Keep them." if have else
